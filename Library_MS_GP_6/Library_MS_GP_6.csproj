@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{62B43273-A034-424C-A2D7-67209556FC79}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>Library_MS_GP_6</RootNamespace>
+    <AssemblyName>Library_MS_GP_6</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Models -->
+    <Compile Include="Models\Book.cs" />
+    <Compile Include="Models\Member.cs" />
+    <Compile Include="Models\Author.cs" />
+    <Compile Include="Models\Publisher.cs" />
+    <Compile Include="Models\Category.cs" />
+    <Compile Include="Models\Borrow.cs" />
+    <!-- Data Access Layer -->
+    <Compile Include="Data\DatabaseHelper.cs" />
+    <Compile Include="Data\BookRepository.cs" />
+    <Compile Include="Data\MemberRepository.cs" />
+    <Compile Include="Data\AuthorRepository.cs" />
+    <Compile Include="Data\PublisherRepository.cs" />
+    <Compile Include="Data\CategoryRepository.cs" />
+    <Compile Include="Data\BorrowRepository.cs" />
+    <!-- MainForm -->
+    <Compile Include="Forms\MainForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\MainForm.Designer.cs">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="Forms\MainForm.resx">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <!-- UC_Dashboard -->
+    <Compile Include="Forms\UC_Dashboard.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Forms\UC_Dashboard.Designer.cs">
+      <DependentUpon>UC_Dashboard.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="Forms\UC_Dashboard.resx">
+      <DependentUpon>UC_Dashboard.cs</DependentUpon>
+    </EmbeddedResource>
+    <!-- UC_Circulation -->
+    <Compile Include="Forms\UC_Circulation.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Forms\UC_Circulation.Designer.cs">
+      <DependentUpon>UC_Circulation.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="Forms\UC_Circulation.resx">
+      <DependentUpon>UC_Circulation.cs</DependentUpon>
+    </EmbeddedResource>
+    <!-- UC_Books -->
+    <Compile Include="Forms\UC_Books.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Forms\UC_Books.Designer.cs">
+      <DependentUpon>UC_Books.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="Forms\UC_Books.resx">
+      <DependentUpon>UC_Books.cs</DependentUpon>
+    </EmbeddedResource>
+    <!-- UC_Members -->
+    <Compile Include="Forms\UC_Members.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Forms\UC_Members.Designer.cs">
+      <DependentUpon>UC_Members.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="Forms\UC_Members.resx">
+      <DependentUpon>UC_Members.cs</DependentUpon>
+    </EmbeddedResource>
+    <!-- UC_Authors -->
+    <Compile Include="Forms\UC_Authors.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Forms\UC_Authors.Designer.cs">
+      <DependentUpon>UC_Authors.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="Forms\UC_Authors.resx">
+      <DependentUpon>UC_Authors.cs</DependentUpon>
+    </EmbeddedResource>
+    <!-- UC_Publishers -->
+    <Compile Include="Forms\UC_Publishers.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Forms\UC_Publishers.Designer.cs">
+      <DependentUpon>UC_Publishers.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="Forms\UC_Publishers.resx">
+      <DependentUpon>UC_Publishers.cs</DependentUpon>
+    </EmbeddedResource>
+    <!-- UC_Categories -->
+    <Compile Include="Forms\UC_Categories.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Forms\UC_Categories.Designer.cs">
+      <DependentUpon>UC_Categories.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="Forms\UC_Categories.resx">
+      <DependentUpon>UC_Categories.cs</DependentUpon>
+    </EmbeddedResource>
+    <!-- Legacy Form1 -->
+    <Compile Include="Form1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form1.Designer.cs">
+      <DependentUpon>Form1.cs</DependentUpon>
+    </Compile>
+    <!-- Program Entry -->
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
